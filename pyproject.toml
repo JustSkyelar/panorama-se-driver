@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panorama-se"
+dynamic = ["version"]
+description = "Independent USB display controller for the TRYX Panorama SE (391a:1061)"
+readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["libusb1>=3.1,<4; sys_platform == 'linux'"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+]
+
+[project.optional-dependencies]
+media = ["imageio-ffmpeg>=0.5,<1"]
+
+[project.scripts]
+panorama-se = "panorama_se.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "panorama_se.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+panorama_se = ["*.rules"]

@@ -1,0 +1,33 @@
+name: Test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build imageio-ffmpeg
+      - run: python -m build
+      - name: Install wheel and exercise public entry points
+        shell: bash
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip check
+          panorama-se --version
+          panorama-se udev-rule
+          panorama-se scan
+      - run: python -m unittest discover -s tests -v

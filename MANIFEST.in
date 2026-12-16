@@ -1,0 +1,2 @@
+include PROTOCOL.md session.py
+recursive-include tests *.py
